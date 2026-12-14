@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
-    "test": "node --check backend/server.js"
+    "test": "node --check backend/server.js && node --test test/navigation.test.cjs"
   },
   "keywords": [
     "project-management",
