@@ -78,39 +78,25 @@ function showSection(sectionId) {
         return;
     }
 
+    const targetSection = document.getElementById(sectionId);
+    if (!targetSection || !targetSection.classList.contains('content-section')) {
+        return;
+    }
+
     currentSection = sectionId;
 
-    // 隱藏所有區段
     document.querySelectorAll('.content-section').forEach(section => {
-        section.classList.remove('active');
+        section.classList.toggle('active', section === targetSection);
     });
 
-    // 更新導航按鈕狀態
     document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
+        btn.classList.toggle('active', btn.dataset.section === sectionId);
     });
 
-    // 顯示目標區段
-    const targetSection = document.getElementById(sectionId);
-    if (targetSection) {
-        targetSection.classList.add('active');
-    }
-
-    // 更新按鈕狀態
-    if (event && event.target) {
-        event.target.classList.add('active');
-    }
-
-    // 載入對應資料
     loadSectionData(sectionId);
 }
 
 async function loadSectionData(sectionId) {
-    // 避免重複載入同一個區段
-    if (currentSection === sectionId && isInitialized) {
-        return;
-    }
-
     try {
         switch (sectionId) {
             case 'dashboard':
